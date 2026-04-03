@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:300,700|Quattrocento:700');
+
+/* ===== 基础深色主题（强制深色，移除浅色模式） ===== */
+body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei";
+    font-weight: normal;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    body.switched {
+        transition: color 0.6s, background-color 0.6s;
+    }
+}
+
+h1,
+h2 {
+    text-align: center;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei";
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 30pt;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 14pt;
+    font-style: italic;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei";
+    font-weight: lighter;
+    color: #666;
+}
+
+.header {
+    padding-top: 3em;
+    padding-bottom: 3em;
+}
+
+.byline {
+    font-style: italic;
+}
+
+/* 隐藏顶部 WRITTEN IN INK */
+.written-in-ink {
+    display: none;
+}
+
+/* 滚动容器调整（移除顶部占位） */
+.outerContainer {
+    position: absolute;
+    display: block;
+    margin: 0;
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+    overflow: scroll;
+    overflow-x: hidden;
+    height: 95%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    margin-top: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+@media screen and (max-width: 980px) {
+    .outerContainer {
+        margin-top: 20px;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+}
+
+.container {
+    display: block;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-top: 4em;
+    background: black;
+    overflow-x: auto;  /* 为不换行选项提供水平滚动 */
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .switched .container {
+        transition: background-color 0.6s;
+    }
+}
+
+p {
+    font-size: 13pt;
+    color: #ffffff;
+    line-height: 1.7em;
+    font-weight: normal;
+}
+
+a {
+    font-weight: 700;
+    color: #cc8f1a;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei";
+    text-decoration: none;
+}
+
+.unclickable {
+    font-weight: 700;
+    color: #c4af87;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei";
+    text-decoration: none;
+    cursor: not-allowed;
+}
+
+a:hover {
+    color: white;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    a {
+        transition: color 0.6s;
+    }
+
+    a:hover {
+        transition: color 0.1s;
+    }
+}
+
+strong {
+    color: white;
+    font-weight: bold;
+}
+
+img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.container .hide {
+    opacity: 0.0;
+}
+
+.container .invisible {
+    display: none;
+}
+
+.container>* {
+    opacity: 1.0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .container>* {
+        transition: opacity 1.0s;
+    }
+}
+
+/* ===== 选项框样式（边框厚重、红框黑底红字、居中、不换行、可点击） ===== */
+.choice {
+    text-align: center;
+    line-height: 1.7em;
+    margin-bottom: 20px;  /* 选项间隔20px */
+}
+
+:not(.choice)+.choice {
+    padding-top: 0;       /* 重置原有的1em上边距，使用margin-bottom统一间隔 */
+}
+
+.choice a, .choice span {
+    display: inline-block;
+    background: black;
+    border: 4px solid red;    /* 厚重红色边框 */
+    color: red;
+    font-size: 15pt;
+    text-align: center;
+    padding: 10px 20px;
+    min-width: 300px;         /* 最小宽度300px */
+    width: auto;
+    white-space: nowrap;      /* 强制不换行 */
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.choice a:hover, .choice span:hover {
+    border-color: white;
+    color: white;
+    background: black;        /* 背景保持不变 */
+}
+
+/* 确保选项容器允许水平滚动查看完整长文本 */
+.container {
+    overflow-x: auto;
+}
+
+/* ===== 顶部控制栏样式（红色文字，悬停白色） ===== */
+#controls {
+    z-index: 4;
+    font-size: 9pt;
+    text-align: center;
+    padding-bottom: 6px;
+    position: fixed;
+    right: 14px;
+    top: 4px;
+    -webkit-user-select: none;
+    user-select: none;
+    background: black;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    #controls {
+        transition: color 0.6s, background 0.6s;
+    }
+}
+
+#controls [disabled] {
+    color: #444;
+}
+
+#controls > *:not(:last-child):after {
+    content: " | ";
+}
+
+#controls a, #controls span {
+    color: red;
+}
+
+#controls a:hover, #controls span:hover {
+    color: white;
+}
+
+@media screen and (max-width: 980px) {
+    #controls {
+        z-index: 2;
+        padding-top: 24px;
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+}
+
+/* ===== 其他深色模式适配（移除所有浅色相关） ===== */
+.end {
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* 模态框深色主题 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.2s ease-in;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-container {
+    background-color: #222;
+    width: 80%;
+    max-width: 800px;
+    max-height: 80vh;
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transform: translateY(0);
+    transition: transform 0.2s ease-out;
+    color: white;
+}
+
+.modal-overlay.hidden .modal-container {
+    transform: translateY(20px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0 8px;
+    color: #999;
+    transition: color 0.2s ease;
+}
+
+.close-button:hover {
+    color: #fff;
+}
+
+.close-button:active {
+    transform: scale(0.95);
+}
+
+.close-button:focus {
+    outline: none;
+}
+
+.close-button:focus-visible {
+    box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5);
+    border-radius: 4px;
+}
+
+.slot-list {
+    overflow-y: auto;
+    max-height: calc(80vh - 100px);
+    padding-right: 10px;
+}
+
+.save-slot {
+    display: flex;
+    padding: 15px;
+    border: 1px solid #444;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    align-items: center;
+}
+
+.save-slot:hover {
+    background-color: #333;
+    transform: translateX(5px);
+}
+
+.save-slot .number {
+    width: 60px;
+    font-weight: bold;
+    color: #aaa;
+}
+
+.save-slot .content {
+    flex-grow: 1;
+    font-size: 14px;
+}
+
+.save-slot .time {
+    width: 150px;
+    text-align: right;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.empty-slot {
+    color: #aaa;
+    background-color: #2a2a2a;
+}
+
+.empty-slot:hover {
+    background-color: #3a3a3a;
+}
+
+.save-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.save-list::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border-radius: 4px;
+}
+
+.save-list::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 4px;
+}
+
+.save-list::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+.new-save {
+    border: 2px dashed #666;
+    background-color: #222;
+}
+
+.new-save:hover {
+    border-color: #999;
+    background-color: #333;
+}
+
+.empty-notice {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-style: italic;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.fade-out {
+    animation: fadeOut 0.2s ease-out forwards;
+}
+
+.slot-content {
+    display: flex;
+    flex-grow: 1;
+    cursor: pointer;
+    align-items: center;
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 8px;
+    color: #999;
+    transition: color 0.2s ease;
+    margin-left: 10px;
+}
+
+.delete-button:hover {
+    color: #ff6666;
+}
+
+.new-save .delete-button {
+    display: none;
+}
+
+.bg {
+    visibility: hidden;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@-webkit-keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.blink {
+    -o-animation: blink 1s linear infinite;
+    -webkit-animation: blink 1s linear infinite;
+    -moz-animation: blink 1s linear infinite;
+    -ms-animation: blink 1s linear infinite;
+    animation: blink 1s linear infinite;
+}
+
+#input-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+#input-box {
+    flex: 1;
+    padding: 10px;
+    font-size: 13pt;
+    border: 2px solid #cc8f1a;
+    border-radius: 4px;
+    background: #222;
+    color: #fff;
+    font-family: inherit;
+}
+
+#input-submit {
+    padding: 10px 20px;
+    font-size: 13pt;
+    background: #cc8f1a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#input-submit:hover {
+    background: #b37d15;
+}
+
+#input-box:focus {
+    outline: none;
+    border-color: #e6a01c;
+    box-shadow: 0 0 5px rgba(204, 143, 26, 0.5);
+}
